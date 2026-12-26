@@ -147,7 +147,7 @@ The editor validates through the CLI and saves YAML through `bluemock save`.
 | `heart-rate` | `BM-HR` | Heart Rate (`180D`) measurement plus body sensor location |
 | `battery` | `BM-BAT` | Battery Service (`180F`) level, readable and notifiable |
 | `translogik-gauge` | `TLG-SIM-001` | TransLogik-style tread/pressure probe: command/response over HM-10 serial, RFID, battery state, settings |
-| `lematec-gauge` | `DTP-SIM-001` | Lematec DTP-style gauge: framed tread/pressure packets, zero calibration |
+| `lematec-gauge` | `DTP-SIM-001` | Lematec DTP-style gauge: ASCII tread/pressure readings, zero calibration |
 | `shahe-gauge` | `B-1001` | Shahe-style depth gauge: binary depth with sign flag |
 
 Every preset carries `tests:` cases, so `bluemock selftest <preset>` proves it
@@ -156,6 +156,8 @@ byte for byte. Notes on the gauges:
 - The Lematec and Shahe presets only push notifications; they accept no writes.
 - Apps that detect Shahe gauges by name expect `^B-\d+$`, so keep that shape
   when renaming (`--name B-1002`).
+- Lematec frames are 7 ASCII characters: `TD` (tread) or `TP` (pressure), four
+  digits, unit, e.g. `TD0123M` for 12.3 mm. Zero calibration is `ZERO000`.
 - Lematec units: `M` mm, `L` inch, `P` psi, `B` bar, `G` kg/cm², `K` kPa.
   Scaled values round half away from zero.
 - TransLogik battery states: 0 good, 1 external power, 2 charging, 3 needs
